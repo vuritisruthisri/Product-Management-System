@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h2>Categories</h2>
+<form method="post" class="d-flex gap-2 mb-3"><input class="form-control" name="name" placeholder="New category name" required><button class="btn btn-primary">Add</button></form>
+<ul>{% for c in categories %}<li>{{ c.name }}</li>{% else %}<li>No categories added.</li>{% endfor %}</ul>{% endblock %}

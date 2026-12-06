@@ -1,0 +1,5 @@
+body { background: #f5f7fb; }
+main { min-height: 85vh; }
+.form-card { max-width: 650px; background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 12px #00000010; }
+.stat { background: white; border-radius: 12px; padding: 22px; box-shadow: 0 2px 12px #00000010; }
+.stat h3 { margin: 0 0 6px; color: #174ea6; }

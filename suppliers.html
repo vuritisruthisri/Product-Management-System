@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block content %}<h2>Suppliers</h2>
+<form method="post" class="form-card mb-3"><label class="form-label">Supplier name</label><input class="form-control mb-2" name="name" required><label class="form-label">Phone</label><input class="form-control mb-2" name="phone"><label class="form-label">Email</label><input class="form-control mb-2" type="email" name="email"><button class="btn btn-primary">Add supplier</button></form>
+<table class="table"><tr><th>Name</th><th>Phone</th><th>Email</th></tr>{% for s in suppliers %}<tr><td>{{ s.name }}</td><td>{{ s.phone or '-' }}</td><td>{{ s.email or '-' }}</td></tr>{% else %}<tr><td colspan="3">No suppliers added.</td></tr>{% endfor %}</table>{% endblock %}

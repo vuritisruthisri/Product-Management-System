@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h2>Dashboard</h2><p>Welcome, {{ session.get('name') }} ({{ session.get('role') }}).</p>
+<div class="row g-3 mb-4">
+<div class="col-md-4"><div class="stat"><h3>{{ product_count }}</h3>Active products</div></div>
+<div class="col-md-4"><div class="stat"><h3>{{ low_stock|length }}</h3>Low-stock products</div></div>
+<div class="col-md-4"><div class="stat"><h3>{{ "%.2f"|format(stock_value) }}</h3>Inventory value</div></div>
+</div>
+<h4>Low-stock alerts</h4>
+{% if low_stock %}<ul>{% for p in low_stock %}<li>{{ p.name }} — {{ p.quantity }} available (reorder level: {{ p.reorder_level }})</li>{% endfor %}</ul>
+{% else %}<p>No low-stock alerts.</p>{% endif %}
+{% endblock %}
